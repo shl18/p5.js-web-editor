@@ -4,14 +4,14 @@
   "description": "The web editor for p5.js.",
   "scripts": {
     "clean": "rimraf dist",
-    "start": "cross-env BABEL_DISABLE_CACHE=1 NODE_ENV=development nodemon index.js",
-    "start:prod": "cross-env NODE_ENV=production node index.js",
+    "start": "node init && cross-env BABEL_DISABLE_CACHE=1 NODE_ENV=development nodemon index.js",
+    "start:prod": "node init && cross-env NODE_ENV=production node index.js",
     "lint": "eslint client server --ext .jsx --ext .js",
     "lint-fix": "eslint client server --ext .jsx --ext .js --fix",
-    "build": "npm run build:client && npm run build:server && npm run build:examples",
-    "build:client": "cross-env NODE_ENV=production webpack --config webpack/config.prod.js",
-    "build:server": "cross-env NODE_ENV=production webpack --config webpack/config.server.js",
-    "build:examples": "cross-env NODE_ENV=production webpack --config webpack/config.examples.js",
+    "build": "node init && npm run build:client && npm run build:server && npm run build:examples",
+    "build:client": "node init && cross-env NODE_ENV=production webpack --config webpack/config.prod.js",
+    "build:server": "node init && cross-env NODE_ENV=production webpack --config webpack/config.server.js",
+    "build:examples": "node init && cross-env NODE_ENV=production webpack --config webpack/config.examples.js",
     "test": "jest",
     "test:ci": "npm run lint && npm run test",
     "fetch-examples": "cross-env NODE_ENV=development node ./server/scripts/fetch-examples.js",
@@ -25,7 +25,7 @@
     "heroku-postbuild": "touch .env; npm run build",
     "storybook:build:css": "sass client/styles/main.scss client/styles/storybook.css",
     "storybook": "npm run storybook:build:css && storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "node init && storybook build"
   },
   "husky": {
     "hooks": {

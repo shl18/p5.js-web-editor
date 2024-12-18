@@ -1,8 +1,4 @@
 .DS_Store
-.env
-.env.production
-.env.staging
-.vscode/
 node_modules/
 npm-debug.log
 dump.rdb
@@ -22,3 +18,4 @@ storybook-static
 duplicates.json
 
 coverage
+config.bat
